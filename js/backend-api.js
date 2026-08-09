@@ -9,7 +9,9 @@
 //   https://your-backend.example.com/api
 // =========================================================
 
-const API_BASE_URL = window.TASK_TRACKER_API_URL || "http://localhost:8080/api";
+const API_BASE_URL =
+    window.TASK_TRACKER_API_URL ||
+    "https://smart-task-tracker-1f8q.onrender.com/api";
 
 async function apiRequest(path, options = {}) {
     const response = await fetch(`${API_BASE_URL}${path}`, {
