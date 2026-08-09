@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="120"
+     height="120"
+     viewBox="0 0 120 120"
+     fill="none">
+
+    <!-- Background Circle -->
+    <circle
+        cx="60"
+        cy="60"
+        r="52"
+        fill="#EEF2FF"/>
+
+    <!-- Clipboard -->
+    <rect
+        x="38"
+        y="26"
+        width="44"
+        height="60"
+        rx="6"
+        fill="white"
+        stroke="#4F46E5"
+        stroke-width="3"/>
+
+    <!-- Clip -->
+    <rect
+        x="49"
+        y="18"
+        width="22"
+        height="12"
+        rx="4"
+        fill="#6366F1"/>
+
+    <!-- Task Lines -->
+    <line
+        x1="48"
+        y1="44"
+        x2="72"
+        y2="44"
+        stroke="#CBD5E1"
+        stroke-width="3"
+        stroke-linecap="round"/>
+
+    <line
+        x1="48"
+        y1="56"
+        x2="72"
+        y2="56"
+        stroke="#CBD5E1"
+        stroke-width="3"
+        stroke-linecap="round"/>
+
+    <line
+        x1="48"
+        y1="68"
+        x2="66"
+        y2="68"
+        stroke="#CBD5E1"
+        stroke-width="3"
+        stroke-linecap="round"/>
+
+    <!-- Magnifying Glass -->
+    <circle
+        cx="79"
+        cy="79"
+        r="11"
+        stroke="#6366F1"
+        stroke-width="3"/>
+
+    <line
+        x1="87"
+        y1="87"
+        x2="97"
+        y2="97"
+        stroke="#6366F1"
+        stroke-width="3"
+        stroke-linecap="round"/>
+
+</svg>

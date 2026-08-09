@@ -1,0 +1,484 @@
+/* =========================================================
+   PHASE 3 - RESPONSIVE DESIGN
+========================================================= */
+
+@media(max-width:900px){
+    .task-form{grid-template-columns:2fr 1fr 1fr;}
+    #addTask{grid-column:1/-1;}
+}
+
+@media(max-width:700px){
+    .task-form{grid-template-columns:1fr;gap:10px;}
+    #addTask{grid-column:auto;width:100%;}
+    .filter-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+    .filter{width:100%;}
+    #exportTasks,#importTasks{width:100%;margin-left:0;}
+    .task-buttons{display:grid;grid-template-columns:repeat(3,1fr);}
+}
+
+@media(max-width:480px){
+    .filter-buttons{grid-template-columns:1fr 1fr;gap:8px;}
+    .filter{padding:10px 8px;}
+    .task-buttons button span{font-size:12px;}
+    .task-tags{gap:7px;}
+}
+
+/* =========================================================
+   Phase 4 Responsive Improvements
+========================================================= */
+
+@media (max-width: 900px) {
+    .insight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .insight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-insight-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shortcut-list > div {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+@media (max-width: 560px) {
+    #shortcutsBtn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+}
+
+
+/* =========================================================
+   FINAL MOBILE RESPONSIVENESS
+========================================================= */
+
+html,
+body{
+    max-width:100%;
+    overflow-x:hidden;
+}
+
+@media(max-width:700px){
+
+    .task-form,
+    .search-box,
+    .filters,
+    .sort-section,
+    .stats,
+    .progress-section,
+    .task-list-section,
+    .insights-section,
+    .category-insights{
+        width:100%;
+        max-width:100%;
+    }
+
+    input,
+    select,
+    button,
+    textarea{
+        max-width:100%;
+    }
+
+    .filter-buttons{
+        width:100%;
+    }
+
+    .filter{
+        min-width:0;
+    }
+
+    #exportTasks,
+    #importTasks{
+        width:100%;
+    }
+
+    .task-buttons{
+        width:100%;
+    }
+
+    .task-buttons button{
+        min-width:0;
+    }
+
+    .calendar-grid{
+        width:100%;
+        min-width:0;
+    }
+
+    .calendar-cell{
+        min-width:0;
+        overflow:hidden;
+    }
+
+    .category-insight-heading{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+
+@media(max-width:480px){
+
+    .filter-buttons{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .filter{
+        width:100%;
+    }
+
+    .task-tags{
+        flex-wrap:wrap;
+    }
+
+    .task-buttons{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:6px;
+    }
+
+    .task-buttons button{
+        padding-left:6px;
+        padding-right:6px;
+    }
+
+    .task-buttons button span{
+        font-size:11px;
+    }
+
+    .calendar-toolbar{
+        gap:6px;
+    }
+
+    .calendar-title{
+        font-size:1rem;
+    }
+}
+
+
+
+/* =========================================================
+   FINAL MOBILE HEADER ALIGNMENT
+   Logo icon is level with the header controls.
+   "Task Tracker" appears directly below the logo.
+========================================================= */
+@media (max-width:700px){
+    .header-top{
+        align-items:flex-start;
+    }
+
+    .logo{
+        align-items:flex-start;
+        justify-content:flex-start;
+    }
+
+    .header-actions{
+        align-items:flex-start;
+    }
+}
+
+
+/* =========================================================
+   SORT BAR - STABLE LAPTOP POSITION
+   The Sort Tasks control stays centered even when the
+   "Showing X of Y tasks" text changes between filters.
+========================================================= */
+@media (min-width:701px){
+    .sort-section{
+        display:grid;
+        grid-template-columns:minmax(180px,1fr) auto minmax(180px,1fr);
+        align-items:center;
+    }
+
+    .sort-info{
+        justify-self:start;
+    }
+
+    #sortTasks{
+        justify-self:center;
+        width:204px;
+        min-width:204px;
+    }
+
+    .sort-section > span,
+    .sort-section > .task-count,
+    .sort-section > .sort-count{
+        justify-self:end;
+        text-align:right;
+        white-space:nowrap;
+    }
+}
+
+
+/* Final preferred mobile header */
+@media (max-width:700px){
+
+    .logo{
+        flex-direction:column;
+        align-items:flex-start;
+        justify-content:flex-start;
+        text-align:left;
+    }
+}
+
+
+
+
+/* Final brand layout: logo + Task Tracker title/subtitle beside it */
+.logo > .brand-text{
+    display:block;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:40px;
+    height:40px;
+    flex:0 0 40px;
+}
+
+.logo h1{
+    display:block;
+}
+
+.logo p{
+    display:block;
+}
+
+@media (max-width:700px){
+    .logo{
+        gap:9px;
+    }
+
+    .logo img{
+        width:40px;
+        height:40px;
+        flex-basis:40px;
+    }
+
+    .logo h1{
+        font-size:1rem;
+    }
+
+    .logo p{
+        font-size:9px;
+    }
+}
+
+@media (max-width:420px){
+    .logo img{
+        width:36px;
+        height:36px;
+        flex-basis:36px;
+    }
+}
+
+@media (max-width:360px){
+    .logo img{
+        width:34px;
+        height:34px;
+        flex-basis:34px;
+    }
+}
+
+
+/* FINAL MOBILE BRAND ALIGNMENT: icon and text beside each other */
+@media(max-width:700px){
+    .logo{
+        display:flex !important;
+        flex-direction:row !important;
+        align-items:center !important;
+        justify-content:flex-start !important;
+        gap:9px !important;
+    }
+
+    .brand-text{
+        display:block !important;
+    }
+}
+
+
+/* =========================================================
+   FINAL MOBILE HEADER - NO OVERLAP
+   Brand gets its own flexible column; controls get a fixed
+   column. Text truncates instead of going underneath buttons.
+========================================================= */
+@media (max-width:700px){
+
+    .header-top{
+        display:grid !important;
+        grid-template-columns:minmax(0,1fr) auto;
+        align-items:center !important;
+        column-gap:8px;
+        width:100%;
+        overflow:hidden;
+    }
+
+    .logo{
+        grid-column:1;
+        min-width:0 !important;
+        width:100% !important;
+        max-width:100%;
+        display:flex !important;
+        flex-direction:row !important;
+        align-items:center !important;
+        justify-content:flex-start !important;
+        gap:9px !important;
+        overflow:hidden;
+    }
+
+    .logo img{
+        flex:0 0 40px !important;
+        width:40px !important;
+        height:40px !important;
+    }
+
+    .brand-text{
+        flex:1 1 auto;
+        min-width:0 !important;
+        max-width:100%;
+        overflow:hidden;
+    }
+
+    .logo h1{
+        display:block;
+        max-width:100%;
+        margin:0;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        white-space:nowrap;
+        font-size:1rem;
+        line-height:1.1;
+    }
+
+    .logo p{
+        display:block !important;
+        max-width:100%;
+        margin:3px 0 0;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        white-space:nowrap;
+        font-size:9px;
+        line-height:1.15;
+    }
+
+    .header-actions{
+        grid-column:2;
+        min-width:max-content;
+        width:auto;
+        flex:0 0 auto !important;
+        display:flex !important;
+        align-items:center !important;
+        justify-content:flex-end;
+        gap:5px !important;
+        align-self:center !important;
+        position:static !important;
+    }
+    #shortcutsBtn,
+    #themeToggle{
+        flex:0 0 39px !important;
+        width:39px !important;
+        min-width:39px !important;
+        height:39px !important;
+        min-height:39px !important;
+        padding:0 !important;
+    }
+}
+
+@media (max-width:420px){
+
+    .header-top{
+        column-gap:6px;
+    }
+
+    .logo{
+        gap:7px !important;
+    }
+
+    .logo img{
+        flex-basis:36px !important;
+        width:36px !important;
+        height:36px !important;
+    }
+
+    .logo h1{
+        font-size:.9rem;
+    }
+
+    .logo p{
+        font-size:8px;
+    }
+
+    .header-actions{
+        gap:4px !important;
+    }
+    #shortcutsBtn,
+    #themeToggle{
+        flex-basis:36px !important;
+        width:36px !important;
+        min-width:36px !important;
+        height:36px !important;
+        min-height:36px !important;
+    }
+}
+
+@media (max-width:360px){
+
+    .header-top{
+        column-gap:5px;
+        padding-left:8px;
+        padding-right:8px;
+    }
+
+    .logo{
+        gap:6px !important;
+    }
+
+    .logo img{
+        flex-basis:34px !important;
+        width:34px !important;
+        height:34px !important;
+    }
+
+    .logo h1{
+        font-size:.84rem;
+    }
+
+    .logo p{
+        font-size:7px;
+    }
+
+    .header-actions{
+        gap:3px !important;
+    }
+    #shortcutsBtn,
+    #themeToggle{
+        flex-basis:34px !important;
+        width:34px !important;
+        min-width:34px !important;
+        height:34px !important;
+        min-height:34px !important;
+    }
+}

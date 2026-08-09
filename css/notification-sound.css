@@ -1,0 +1,48 @@
+/* ==========================================
+   NOTIFICATION SOUND SETTINGS
+   ========================================== */
+
+.notification-sound-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid rgba(100, 116, 139, .12);
+    background: rgba(248, 250, 252, .55);
+}
+
+.notification-sound-setting > div {
+    min-width: 0;
+}
+
+.notification-sound-setting strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.25;
+}
+
+.notification-sound-setting span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.notification-sound-setting button {
+    min-width: 48px !important;
+    min-height: 32px !important;
+    padding: 5px 9px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: #5b4df6 !important;
+    color: #fff !important;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 520px) {
+    .notification-sound-setting {
+        padding: 10px 14px;
+    }
+}

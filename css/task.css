@@ -1,0 +1,56 @@
+/* =========================================================
+   PHASE 3 - TASK CARDS
+========================================================= */
+
+#taskList{list-style:none;display:flex;flex-direction:column;gap:14px;padding:0;margin:0;}
+
+#taskList li{
+    position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;
+    box-shadow:0 5px 16px rgba(15,23,42,.06);overflow:hidden;
+}
+#taskList li::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#cbd5e1;}
+#taskList li:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,23,42,.10);}
+#taskList li.pinned::before{background:#10b981;}
+#taskList li.overdue::before{background:#ef4444;}
+#taskList li.due-today::before{background:#f59e0b;}
+
+.task-header{display:flex;align-items:center;gap:13px;min-width:0;}
+.task-header input[type=checkbox]{width:20px;height:20px;accent-color:#4f46e5;cursor:pointer;flex:0 0 auto;}
+.task-title{display:flex;align-items:center;gap:8px;min-width:0;flex:1;}
+.task-title h3{font-size:17px;color:#172033;line-height:1.45;word-break:break-word;}
+.pinned-icon{width:17px;height:17px;flex:0 0 auto;}
+
+.task-tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px 33px;}
+.priority,.category{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:700;}
+.priority.high{background:#ef4444}.priority.medium{background:#f59e0b}.priority.low{background:#10b981}
+.category.study{background:#2563eb}.category.work{background:#9333ea}.category.personal{background:#10b981}.category.shopping{background:#f97316}.category.other{background:#64748b}
+.priority-icon,.category-icon{width:14px;height:14px;flex:0 0 auto;}
+
+.due-date{display:flex;align-items:center;gap:7px;margin:11px 0 0 33px;color:#64748b;font-size:13px;}
+.calendar-icon{width:17px;height:17px;flex:0 0 auto;}
+
+.task-buttons{display:flex;gap:9px;margin-top:16px;padding-left:33px;}
+.task-buttons button{flex:1;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px;}
+.task-buttons button:hover{transform:translateY(-2px);}
+.edit-btn{background:#eef2ff;color:#4338ca}.edit-btn:hover{background:#e0e7ff}
+.delete-btn{background:#fef2f2;color:#dc2626}.delete-btn:hover{background:#fee2e2}
+.pin-btn{background:#ecfdf5;color:#047857}.pin-btn:hover{background:#d1fae5}
+.task-buttons .btn-icon{width:16px;height:16px;}
+
+.completed{opacity:.72;}
+.completed h3{text-decoration:line-through;color:#94a3b8;}
+
+.empty{text-align:center;padding:65px 20px;color:#64748b;}
+.empty-image{width:130px;height:130px;margin-bottom:16px;}
+.empty h2{color:#4f46e5;margin-bottom:8px;font-size:1.25rem;}
+.empty p{color:#94a3b8;font-size:14px;}
+
+@media(max-width:600px){
+    #taskList li{padding:16px;}
+    .task-tags,.due-date,.task-buttons{margin-left:0;padding-left:0;}
+    .task-buttons{gap:7px;}
+    .task-buttons button{padding:10px 7px;}
+}
+
+.recurrence-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#ede9fe;color:#6d28d9;font-size:12px;font-weight:700;}
+body.dark .recurrence-tag{background:#2e1065;color:#ddd6fe;}

@@ -1,0 +1,175 @@
+/* =========================================================
+   TASK TRACKER - CALENDAR
+========================================================= */
+
+.calendar-section {
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    background: #f8fafc;
+}
+
+.calendar-toolbar {
+    display: grid;
+    grid-template-columns: 42px 1fr 42px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.calendar-toolbar button,
+.calendar-jump-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    border-radius: 10px;
+    min-height: 40px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.calendar-toolbar button:hover,
+.calendar-jump-btn:hover {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.calendar-toolbar h3 {
+    text-align: center;
+    margin: 0;
+    color: #172033;
+    font-size: 1rem;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays {
+    gap: 7px;
+    margin-bottom: 7px;
+}
+
+.calendar-weekdays span {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.calendar-grid {
+    gap: 7px;
+}
+
+.calendar-cell {
+    min-height: 105px;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.calendar-cell.outside {
+    opacity: .45;
+}
+
+.calendar-cell.today {
+    border-color: #6366f1;
+    box-shadow: inset 0 0 0 1px #6366f1;
+}
+
+.calendar-cell-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-cell.today .calendar-cell-number {
+    background: #4f46e5;
+    color: #fff;
+}
+
+.calendar-task-stack {
+    display: grid;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.calendar-task {
+    width: 100%;
+    overflow: hidden;
+    border: 0;
+    border-left: 3px solid #6366f1;
+    border-radius: 6px;
+    padding: 4px 6px;
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.calendar-task:hover { background: #e0e7ff; }
+.calendar-task.done { opacity: .55; text-decoration: line-through; }
+.calendar-more { color: #64748b; font-size: 10px; padding-left: 5px; }
+
+body.dark .calendar-section { background: #111827; border-color: #334155; }
+body.dark .calendar-toolbar button,
+body.dark .calendar-jump-btn { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+body.dark .calendar-toolbar h3 { color: #f8fafc; }
+body.dark .calendar-weekdays span { color: #94a3b8; }
+body.dark .calendar-cell { background: #0f172a; border-color: #334155; }
+body.dark .calendar-cell-number { color: #e2e8f0; }
+body.dark .calendar-task { background: #1e1b4b; color: #c7d2fe; }
+body.dark .calendar-task:hover { background: #312e81; }
+
+@media (max-width: 700px) {
+    .calendar-section { padding: 14px; }
+    .calendar-grid, .calendar-weekdays { gap: 4px; }
+    .calendar-cell { min-height: 78px; padding: 5px; border-radius: 9px; }
+    .calendar-cell-number { min-width: 22px; height: 22px; font-size: 11px; }
+    .calendar-task { font-size: 9px; padding: 3px 4px; }
+    .calendar-more { font-size: 9px; }
+}
+
+@media (max-width: 480px) {
+    .calendar-cell { min-height: 64px; }
+    .calendar-task-stack { margin-top: 3px; }
+    .calendar-task { border-left-width: 2px; }
+}
+
+
+/* Recurring task visual cue */
+.calendar-task {
+    font-weight: 600;
+}
+
+.calendar-task.done {
+    text-decoration: line-through;
+}
+
+@media (max-width: 560px) {
+    .calendar-toolbar {
+        grid-template-columns: 38px 1fr 38px;
+    }
+
+    .calendar-toolbar button,
+    .calendar-jump-btn {
+        min-height: 36px;
+    }
+}

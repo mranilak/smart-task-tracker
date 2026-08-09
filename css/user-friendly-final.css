@@ -1,0 +1,327 @@
+/* =========================================================
+   USER-FRIENDLY FINAL UX POLISH
+   ========================================================= */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select,
+input {
+    touch-action: manipulation;
+}
+
+/* Clear visual hierarchy */
+.panel-section,
+.filters,
+.task-list-section,
+.stats-section {
+    scroll-margin-top: 90px;
+}
+
+/* Comfortable interactive controls */
+button {
+    min-height: 40px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+/* Better focus without changing the visual language */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(91, 77, 246, .28);
+    outline-offset: 2px;
+}
+
+/* Header */
+.header-top {
+    isolation: isolate;
+}
+
+.logo {
+    cursor: default;
+}
+
+.logo p {
+    color: #64748b !important;
+}
+
+/* Notification trigger */
+.notification-button {
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.notification-button:active {
+    transform: scale(.96);
+}
+
+.notification-button.has-unread {
+    animation: notification-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes notification-pulse {
+    0%, 70%, 100% { box-shadow: 0 5px 14px rgba(245, 158, 11, .18); }
+    80% { box-shadow: 0 5px 18px rgba(245, 158, 11, .42); }
+}
+
+/* Notification panel */
+.notification-panel {
+    width: 390px !important;
+    max-width: min(390px, calc(100vw - 24px)) !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+}
+
+.notification-panel-header {
+    padding: 14px 16px !important;
+    min-height: 60px !important;
+    background: rgba(248, 250, 252, .88);
+}
+
+.notification-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.notification-heading-icon {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: rgba(245, 158, 11, .13);
+    font-size: 15px;
+}
+
+.notification-panel-actions {
+    gap: 10px !important;
+}
+
+.notification-panel-actions button {
+    min-height: 32px !important;
+    padding: 5px 7px !important;
+    border-radius: 7px !important;
+}
+
+#closeNotificationButton {
+    font-size: 22px !important;
+    line-height: 1 !important;
+    color: #64748b !important;
+}
+
+#closeNotificationButton:hover {
+    background: rgba(100,116,139,.1) !important;
+}
+
+.notification-list {
+    max-height: 390px !important;
+    overscroll-behavior: contain;
+}
+
+.notification-item {
+    position: relative;
+    padding: 15px 16px !important;
+    transition: background .15s ease;
+}
+
+.notification-item:hover {
+    background: rgba(91, 77, 246, .045);
+}
+
+.notification-item-title {
+    padding-right: 72px;
+    line-height: 1.25;
+}
+
+.notification-item-text {
+    padding-right: 8px;
+}
+
+.notification-item-time {
+    font-size: 11px;
+}
+
+.notification-empty {
+    min-height: 145px !important;
+    flex-direction: column !important;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.notification-empty::before {
+    content: "✓";
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(34,197,94,.12);
+    color: #16a34a;
+    font-weight: 800;
+}
+
+/* Task form: easier to scan */
+.task-form input,
+.task-form select,
+.search-box input {
+    min-height: 44px;
+}
+
+/* Search clear button */
+#clearSearch {
+    min-width: 38px;
+    min-height: 38px;
+    border-radius: 9px;
+}
+
+/* Filter controls */
+.filter-buttons button {
+    min-height: 40px;
+    padding-inline: 13px;
+    transition: transform .12s ease, background .15s ease;
+}
+
+.filter-buttons button:active {
+    transform: scale(.97);
+}
+
+/* Empty task state */
+.empty-state,
+.no-tasks,
+#emptyState {
+    padding: 40px 20px !important;
+    text-align: center;
+}
+
+.empty-state p,
+.no-tasks p {
+    max-width: 440px;
+    margin-inline: auto;
+    line-height: 1.55;
+}
+
+/* Modal usability */
+.modal,
+.modal-overlay {
+    overscroll-behavior: contain;
+}
+
+.modal button {
+    min-height: 42px;
+}
+
+/* Toasts stay readable */
+.toast {
+    max-width: min(420px, calc(100vw - 28px));
+    line-height: 1.4;
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+    .notification-panel {
+        position: fixed !important;
+        top: 62px !important;
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: calc(100dvh - 74px) !important;
+        border-radius: 16px !important;
+    }
+
+    .notification-list {
+        max-height: calc(100dvh - 142px) !important;
+    }
+
+    .notification-panel-header {
+        min-height: 56px !important;
+        padding: 11px 12px !important;
+    }
+
+    .notification-panel-header strong {
+        font-size: .95rem !important;
+    }
+
+    .notification-heading-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .notification-panel-actions {
+        gap: 4px !important;
+    }
+
+    .notification-panel-actions button {
+        font-size: .78rem !important;
+        padding: 5px 6px !important;
+    }
+
+    #closeNotificationButton {
+        min-width: 30px;
+        width: 30px;
+        padding: 2px !important;
+    }
+
+    .notification-item {
+        padding: 13px 14px !important;
+    }
+
+    /* Avoid tiny controls on touch screens */
+    .filter-buttons {
+        gap: 7px !important;
+    }
+
+    .filter-buttons button {
+        min-height: 42px;
+    }
+
+    .task-form input,
+    .task-form select,
+    .search-box input {
+        min-height: 46px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    .notification-panel {
+        top: 58px !important;
+        left: 7px !important;
+        right: 7px !important;
+        max-height: calc(100dvh - 66px) !important;
+    }
+
+    .notification-list {
+        max-height: calc(100dvh - 132px) !important;
+    }
+
+    .notification-heading-icon {
+        display: none;
+    }
+
+    .notification-panel-actions {
+        gap: 2px !important;
+    }
+}
+
+/* Reduce motion for users who request it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

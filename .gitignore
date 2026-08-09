@@ -1,0 +1,14 @@
+backend/target/
+.vscode/
+.idea/
+*.iml
+.env
+
+# Environment / secrets
+*.env
+application-local.properties
+application-prod.properties
+
+# OS files
+.DS_Store
+Thumbs.db

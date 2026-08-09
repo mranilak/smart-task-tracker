@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Tracker</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/task.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="css/progress.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/sort.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="stylesheet" href="css/accessibility-fixes.css">
+    <link rel="stylesheet" href="css/notification-center.css">
+    <link rel="stylesheet" href="css/header-final-fix.css">
+    <link rel="stylesheet" href="css/final-responsive-ui.css">
+    <link rel="stylesheet" href="css/user-friendly-final.css">
+    <link rel="stylesheet" href="css/notification-sound.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+    <div class="header-top">
+
+        <div class="logo">
+
+            <img src="assets/icons/logo-icon.svg" alt="Task Tracker Logo">
+
+            <div class="brand-text">
+                <h1>Task Tracker</h1>
+                <p>Organize your work and stay productive</p>
+            </div>
+
+        </div>
+
+        <div class="header-actions" aria-label="Application controls">
+            <div class="notification-center" id="notificationCenter">
+                <button
+                    class="notification-button"
+                    id="notificationButton"
+                    type="button"
+                    aria-label="Open notifications"
+                    aria-expanded="false"
+                    title="Notifications"
+                >
+                    <img src="assets/icons/notification.svg" class="notification-header-icon" alt="">
+                    <span class="notification-badge" id="notificationBadge" hidden>0</span>
+                </button>
+
+                <div
+                    class="notification-panel"
+                    id="notificationPanel"
+                    role="dialog"
+                    aria-label="Notifications"
+                    hidden
+                >
+                    <div class="notification-panel-header">
+                        <div class="notification-heading">
+                            <span class="notification-heading-icon" aria-hidden="true">🔔</span>
+                            <strong>Notifications</strong>
+                        </div>
+                        <div class="notification-panel-actions">
+                            <button
+                                type="button"
+                                id="closeNotificationButton"
+                                title="Close notifications"
+                                aria-label="Close notifications"
+                            >×</button>
+                            <button
+                                type="button"
+                                id="viewRemindersButton"
+                                title="View due and overdue tasks"
+                            >Reminders</button>
+                            <button
+                                type="button"
+                                id="clearNotificationsButton"
+                            aria-label="Clear notifications"
+                            title="Clear notifications"
+                            >Clear</button>
+                        </div>
+                    </div>
+                    <div class="notification-sound-setting">
+                        <div>
+                            <strong>Notification sound</strong>
+                            <span id="notificationSoundStatus">Sound is on</span>
+                        </div>
+                        <button
+                            type="button"
+                            id="notificationSoundToggle"
+                            aria-pressed="true"
+                            title="Turn notification sound on or off"
+                        >ON</button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <div class="notification-empty" id="notificationEmpty">
+                            You're all caught up 🎉
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="shortcutsBtn" type="button" aria-label="Open keyboard shortcuts" title="Keyboard shortcuts">
+                <span aria-hidden="true">?</span>
+            </button>
+
+            <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+                <img id="themeIcon" src="assets/icons/moon.svg" alt="Theme">
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ===========================
+     Add Task
+=========================== -->
+
+<section class="task-form panel-section" aria-labelledby="addTaskHeading">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-kicker">QUICK ADD</span>
+            <h2 id="addTaskHeading">Create a task</h2>
+        </div>
+        <span class="section-hint">Set a deadline, priority and category</span>
+    </div>
+
+    <input type="text" id="taskInput" placeholder="Enter a new task..." maxlength="500" aria-label="Task name">
+
+    <input type="date" id="dueDate" aria-label="Due date">
+
+    <select id="priority" aria-label="Priority">
+        <option value="High">High</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="Low">Low</option>
+    </select>
+
+    <select id="category" aria-label="Category">
+        <option value="Study">Study</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Other" selected>Other</option>
+    </select>
+
+    <select id="recurrence" aria-label="Recurrence">
+        <option value="none" selected>No Repeat</option>
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+    </select>
+
+    <button id="addTask" type="button">
+        <img src="assets/icons/add.svg" class="btn-icon" alt="Add">
+        <span>Add Task</span>
+    </button>
+
+</section>
+
+<!-- ===========================
+     Search
+=========================== -->
+
+<section class="search-section panel-section" aria-labelledby="searchHeading">
+
+    <div class="section-heading compact-heading">
+        <div>
+            <span class="section-kicker">FIND</span>
+            <h2 id="searchHeading">Search tasks</h2>
+        </div>
+    </div>
+
+    <div class="search-box">
+
+        <img src="assets/icons/search.svg" class="search-icon" alt="Search">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search title, category, priority, date or status..."
+            aria-label="Search tasks"
+        >
+
+        <button id="clearSearch" type="button" aria-label="Clear search" title="Clear search">×</button>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+     Filters
+=========================== -->
+
+<section class="filters panel-section" aria-label="Task filters">
+
+    <div class="filter-heading">
+        <div>
+            <span class="section-kicker">VIEW</span>
+            <h2>Task views</h2>
+        </div>
+        <span class="section-hint">Filter your workload instantly</span>
+    </div>
+
+    <div class="filter-buttons">
+
+    <button class="filter active" data-filter="all" type="button"><span>All</span>
+    </button>
+
+    <button class="filter" data-filter="pending" type="button">Pending</button>
+    <button class="filter" data-filter="completed" type="button">Completed</button>
+    <button class="filter" data-filter="pinned" type="button">Pinned</button>
+    <button class="filter" data-filter="today" type="button">Today</button>
+    <button class="filter" data-filter="upcoming" type="button">Upcoming</button>
+    <button class="filter" data-filter="overdue" type="button">Overdue</button>
+
+    <button id="exportTasks" type="button">
+        <img src="assets/icons/export.svg" class="btn-icon" alt="Export">
+        <span>Export Tasks</span>
+    </button>
+
+    <button id="importTasks" type="button">
+        <img src="assets/icons/import.svg" class="btn-icon" alt="Import">
+        <span>Import Tasks</span>
+    </button>
+
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+     Import Modal
+=========================== -->
+
+<div id="importModal" class="modal">
+
+    <div class="modal-content import-modal">
+
+        <div class="import-modal-icon">
+            <img src="assets/icons/import.svg" alt="Import">
+        </div>
+
+        <h2>Import Tasks</h2>
+
+        <p id="importMessage">
+            Add the imported tasks to your existing task list?
+        </p>
+
+        <div class="modal-buttons">
+
+            <button id="confirmImport" class="confirm-import" type="button">
+                <img src="assets/icons/import.svg" class="btn-icon" alt="Import">
+                <span>Add Tasks</span>
+            </button>
+
+            <button id="cancelImport" type="button">Cancel</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+     Sort
+=========================== -->
+
+<section class="sort-section panel-section">
+    <div class="sort-info">
+        <span class="section-kicker">ORGANIZE</span>
+        <h2>Task order</h2>
+    </div>
+
+    <select id="sortTasks" aria-label="Sort tasks">
+        <option value="default">Sort Tasks</option>
+        <option value="date">Due Date</option>
+        <option value="priority">Priority</option>
+        <option value="category">Category</option>
+        <option value="name">Name (A-Z)</option>
+        <option value="pinned">Pinned First</option>
+    </select>
+
+    <span id="visibleTaskCount" class="visible-task-count">0 tasks</span>
+
+</section>
+
+<!-- ===========================
+     Statistics
+=========================== -->
+
+<section class="stats" aria-label="Task statistics">
+
+    <div class="card">
+        <img src="assets/icons/total.svg" class="stats-icon" alt="Total Tasks">
+        <h2 id="totalTasks">0</h2>
+        <p>Total Tasks</p>
+    </div>
+
+    <div class="card">
+        <img src="assets/icons/completed.svg" class="stats-icon" alt="Completed">
+        <h2 id="completedTasks">0</h2>
+        <p>Completed</p>
+    </div>
+
+    <div class="card">
+        <img src="assets/icons/pending.svg" class="stats-icon" alt="Pending">
+        <h2 id="pendingTasks">0</h2>
+        <p>Pending</p>
+    </div>
+
+    <div class="card">
+        <img src="assets/icons/progress.svg" class="stats-icon" alt="Progress">
+        <h2 id="completionRate">0%</h2>
+        <p>Completion Rate</p>
+    </div>
+
+</section>
+
+<section class="progress-section" aria-label="Task completion progress">
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+</section>
+
+<!-- ===========================
+     Productivity Insights
+=========================== -->
+
+<section class="insights-section panel-section" aria-labelledby="insightsHeading">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-kicker">INSIGHTS</span>
+            <h2 id="insightsHeading">Productivity overview</h2>
+        </div>
+        <span class="section-hint" id="insightSummary">Live overview of your workload</span>
+    </div>
+
+    <div class="insight-grid">
+        <div class="insight-card">
+            <span class="insight-label">Overdue</span>
+            <strong id="insightOverdue">0</strong>
+            <span class="insight-note">pending deadlines</span>
+        </div>
+
+        <div class="insight-card">
+            <span class="insight-label">Due Today</span>
+            <strong id="insightToday">0</strong>
+            <span class="insight-note">pending today</span>
+        </div>
+
+        <div class="insight-card">
+            <span class="insight-label">Pinned</span>
+            <strong id="insightPinned">0</strong>
+            <span class="insight-note">important tasks</span>
+        </div>
+
+        <div class="insight-card">
+            <span class="insight-label">High Priority</span>
+            <strong id="insightHigh">0</strong>
+            <span class="insight-note">pending high priority</span>
+        </div>
+
+        <div class="insight-card">
+            <span class="insight-label">Recurring</span>
+            <strong id="insightRecurring">0</strong>
+            <span class="insight-note">active repeat tasks</span>
+        </div>
+    </div>
+
+    <div class="category-insights" aria-label="Tasks by category">
+        <div class="category-insight-heading">
+            <h3>Category workload</h3>
+            <span id="categoryTotal">0 tasks</span>
+        </div>
+        <div id="categoryBars" class="category-bars"></div>
+    </div>
+
+</section>
+
+<!-- ===========================
+     Calendar
+=========================== -->
+
+<section class="calendar-section panel-section" aria-labelledby="calendarHeading">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-kicker">CALENDAR</span>
+            <h2 id="calendarHeading">Task calendar</h2>
+        </div>
+        <button id="todayCalendar" class="calendar-jump-btn" type="button">Today</button>
+    </div>
+
+    <div class="calendar-toolbar">
+        <button id="prevMonth" type="button" aria-label="Previous month" title="Previous month">‹</button>
+        <h3 id="calendarTitle" aria-live="polite"></h3>
+        <button id="nextMonth" type="button" aria-label="Next month" title="Next month">›</button>
+    </div>
+
+    <div class="calendar-weekdays" aria-hidden="true">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+
+    <div id="calendarGrid" class="calendar-grid" role="grid" aria-label="Monthly task calendar"></div>
+
+</section>
+
+<!-- ===========================
+     Task List
+=========================== -->
+
+<section class="task-list-section" aria-labelledby="taskListHeading">
+    <div class="task-list-heading">
+        <div>
+            <span class="section-kicker">YOUR WORK</span>
+            <h2 id="taskListHeading">Tasks</h2>
+        </div>
+        <span id="taskListHelper">Manage, complete and pin your tasks</span>
+    </div>
+    <ul id="taskList"></ul>
+</section>
+
+</div>
+
+<!-- Keyboard Shortcuts -->
+
+<div id="shortcutsModal" class="modal" aria-hidden="true">
+    <div class="modal-content shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcutsHeading">
+        <button id="closeShortcutsModal" class="modal-close" type="button" aria-label="Close keyboard shortcuts" title="Close">×</button>
+        <span class="section-kicker">KEYBOARD</span>
+        <h2 id="shortcutsHeading">Keyboard shortcuts</h2>
+        <div class="shortcut-list">
+            <div><span>Focus search</span><kbd>Ctrl</kbd><span>+</span><kbd>K</kbd></div>
+            <div><span>Add task</span><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd></div>
+            <div><span>Show shortcuts</span><kbd>?</kbd></div>
+            <div><span>Close dialogs</span><kbd>Esc</kbd></div>
+        </div>
+        <div class="modal-buttons">
+            <button id="closeShortcutsButton" type="button">Close</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Delete Confirmation -->
+
+<div id="deleteModal" class="modal">
+
+    <div class="modal-content delete-modal">
+
+        <button id="closeDeleteModal" class="modal-close" type="button" aria-label="Close delete dialog" title="Close">×</button>
+
+        <img src="assets/icons/delete.svg" alt="Delete" class="delete-modal-icon">
+
+        <h2>Delete Task?</h2>
+
+        <p id="deleteMessage">Are you sure you want to delete this task?</p>
+
+        <div class="modal-buttons">
+            <button id="cancelDelete" type="button">Cancel</button>
+
+            <button id="confirmDelete" class="confirm-delete" type="button">
+                <img src="assets/icons/delete.svg" alt="Delete" class="btn-icon">
+                <span>Delete</span>
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Edit Task -->
+
+<div id="editModal" class="modal">
+
+    <div class="modal-content">
+
+        <button id="closeEditModal" class="modal-close" type="button" aria-label="Close edit dialog" title="Close">×</button>
+
+        <h2>Edit Task</h2>
+
+        <label class="sr-only" for="editTaskInput">Task name</label>
+        <input type="text" id="editTaskInput" placeholder="Task Name" maxlength="500">
+        <label class="sr-only" for="editDueDate">Due date</label>
+        <input type="date" id="editDueDate">
+
+        <label class="sr-only" for="editPriority">Priority</label>
+        <select id="editPriority">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <label class="sr-only" for="editCategory">Category</label>
+        <select id="editCategory">
+            <option value="Study">Study</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label class="sr-only" for="editRecurrence">Recurrence</label>
+        <select id="editRecurrence">
+            <option value="none">No Repeat</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+        </select>
+
+        <div class="modal-buttons">
+            <button id="cancelEdit" type="button">Cancel</button>
+            <button id="saveEdit" type="button">Save Changes</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Reminder -->
+
+<div id="reminderModal" class="modal">
+
+    <div class="modal-content reminder-modal">
+
+        <button id="closeReminderModal" class="modal-close" type="button" aria-label="Close reminders" title="Close">×</button>
+
+        <div class="reminder-modal-icon">
+            <img src="assets/icons/notification.svg" alt="Reminders">
+        </div>
+
+        <h2>Task Reminders</h2>
+
+        <p id="reminderStatus" class="reminder-status">Check your due and overdue tasks.</p>
+
+        <div id="reminderList" class="reminder-list"></div>
+
+        <div class="modal-buttons reminder-buttons">
+            <button id="cancelReminder" type="button">Close</button>
+            <button id="enableReminder" class="enable-reminder" type="button">Enable Notifications</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/task.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/export.js"></script>
+<script src="js/import.js"></script>
+<script src="js/sort.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/reminder.js"></script>
+<script src="js/filter.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/shortcuts.js"></script>
+<script src="js/backend-api.js"></script>
+<script src="js/cloud-user-system.js"></script>
+<script src="js/app.js"></script>
+
+    <script src="js/notificationSound.js"></script>
+    <script src="js/notificationCenter.js"></script>
+</body>
+</html>

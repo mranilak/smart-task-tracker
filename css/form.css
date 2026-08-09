@@ -1,0 +1,71 @@
+/* =========================================================
+   PHASE 3 - FORM & CONTROLS
+========================================================= */
+
+.task-form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:12px;margin-bottom:24px;}
+
+.task-form input,.task-form select{
+    width:100%;padding:13px 14px;border:1px solid #d1d5db;border-radius:12px;outline:none;
+    font-size:14px;background:#fff;color:#1f2937;transition:.2s;
+}
+.task-form input::placeholder{color:#9ca3af;}
+.task-form input:focus,.task-form select:focus,#search:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12);}
+
+#addTask,#exportTasks,#importTasks{border:0;border-radius:12px;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;}
+#addTask{background:#4f46e5;color:#fff;padding:13px 18px;}
+#addTask:hover{background:#4338ca;transform:translateY(-2px);}
+
+.search-box{display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border:1px solid #d1d5db;border-radius:12px;}
+.search-box:focus-within{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12);}
+.search-icon{width:19px;height:19px;flex-shrink:0;}
+.search-box input{flex:1;border:0;outline:0;background:transparent;padding:13px 0;font-size:14px;min-width:0;}
+
+.filters{display:flex;flex-wrap:wrap;gap:0;}
+.filter{border:1px solid #d1d5db;background:#f8fafc;color:#334155;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13px;}
+.filter:hover,.filter.active{background:#4f46e5;border-color:#4f46e5;color:#fff;}
+
+#exportTasks{margin-left:auto;background:#16a34a;color:#fff;padding:10px 15px;}
+#exportTasks:hover{background:#15803d;transform:translateY(-2px);}
+#importTasks{background:#0ea5e9;color:#fff;padding:10px 15px;}
+#importTasks:hover{background:#0284c7;transform:translateY(-2px);}
+
+#addTask img,#exportTasks img,#importTasks img{width:18px;height:18px;}
+
+#sortTasks{min-width:190px;padding:11px 14px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#1f2937;font-size:14px;font-weight:600;cursor:pointer;outline:none;}
+#sortTasks:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12);}
+.visible-task-count{font-size:12px;color:#64748b;}
+
+body.dark .task-form input,body.dark .task-form select,body.dark .search-box{background:#111827;color:#f8fafc;border-color:#475569;}
+body.dark .search-box input{color:#f8fafc;}
+body.dark .filter{background:#1e293b;color:#e2e8f0;border-color:#475569;}
+body.dark .filter:hover,body.dark .filter.active{background:#6366f1;border-color:#6366f1;color:#fff;}
+body.dark #sortTasks{background:#111827;color:#f8fafc;border-color:#475569;}
+
+/* Search clear control */
+#clearSearch{
+    width:30px;height:30px;border:0;border-radius:50%;background:#f1f5f9;color:#64748b;
+    cursor:pointer;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+#clearSearch:hover{background:#e2e8f0;color:#0f172a;}
+body.dark #clearSearch{background:#334155;color:#cbd5e1;}
+body.dark #clearSearch:hover{background:#475569;color:#fff;}
+
+/* Phase 4 keyboard shortcut control */
+#shortcutsBtn {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+}
+
+#shortcutsBtn:hover {
+    transform: translateY(-1px);
+    background: #f3f4f6;
+}

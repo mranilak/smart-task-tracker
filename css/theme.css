@@ -1,0 +1,888 @@
+/* =========================================================
+   BODY
+========================================================= */
+
+body.dark {
+
+    background: #0F172A;
+
+    color: #F8FAFC;
+
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+body.dark .container {
+
+    background: #111827;
+
+    color: #F8FAFC;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45);
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+body.dark header {
+
+    background: transparent;
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark .header-top {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border-color: #334155;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+}
+
+
+/* =========================================================
+   HEADER TEXT
+========================================================= */
+
+body.dark header h1,
+body.dark .header-top h1 {
+
+    color: #6366F1;
+
+}
+
+
+body.dark header p,
+body.dark .header-top p {
+
+    color: #94A3B8;
+
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+body.dark .logo {
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark .logo h1 {
+
+    color: #6366F1;
+
+}
+
+
+body.dark .logo p {
+
+    color: #94A3B8;
+
+}
+
+
+/* =========================================================
+   THEME BUTTON
+========================================================= */
+
+body.dark #themeToggle {
+
+    background: #334155;
+
+    color: #FFFFFF;
+
+    border: 1px solid #475569;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.25);
+
+}
+
+
+body.dark #themeToggle:hover {
+
+    background: #475569;
+
+}
+
+
+/* =========================================================
+   REMINDER BUTTON
+========================================================= */
+
+body.dark #notifyBtn {
+
+    background: #F59E0B;
+
+    color: #FFFFFF;
+
+    border: none;
+
+    box-shadow:
+        0 5px 15px rgba(245, 158, 11, 0.20);
+
+}
+
+
+body.dark #notifyBtn:hover {
+
+    background: #D97706;
+
+}
+
+
+/* =========================================================
+   TASK FORM
+========================================================= */
+
+body.dark .task-form {
+
+    background: #111827;
+
+    color: #F8FAFC;
+
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+body.dark input,
+body.dark select {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border-color: #475569;
+
+}
+
+
+body.dark input:focus,
+body.dark select:focus {
+
+    background: #1E293B;
+
+    color: #FFFFFF;
+
+    border-color: #6366F1;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.15);
+
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+body.dark input::placeholder {
+
+    color: #94A3B8;
+
+    opacity: 1;
+
+}
+
+
+/* =========================================================
+   DATE INPUT
+========================================================= */
+
+body.dark input[type="date"] {
+
+    color: #F8FAFC;
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+body.dark .search-section {
+
+    background: transparent;
+
+}
+
+
+body.dark .search-box {
+
+    background: #1E293B;
+
+    border-color: #475569;
+
+}
+
+
+body.dark .search-box input {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border-color: transparent;
+
+}
+
+
+body.dark .search-box input:focus {
+
+    border-color: transparent;
+
+    box-shadow: none;
+
+}
+
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+body.dark .filters {
+
+    background: transparent;
+
+}
+
+
+body.dark .filter {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border-color: #334155;
+
+}
+
+
+body.dark .filter:hover {
+
+    background: #334155;
+
+}
+
+
+/* Active filter */
+
+body.dark .filter.active {
+
+    background: #4F46E5;
+
+    color: #FFFFFF;
+
+    border-color: #4F46E5;
+
+}
+
+
+/* =========================================================
+   EXPORT
+========================================================= */
+
+body.dark #exportTasks {
+
+    color: #FFFFFF;
+
+}
+
+
+/* =========================================================
+   IMPORT
+========================================================= */
+
+body.dark #importTasks {
+
+    color: #FFFFFF;
+
+}
+
+
+/* =========================================================
+   SORT
+========================================================= */
+
+body.dark #sortTasks {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border-color: #475569;
+
+}
+
+
+body.dark #sortTasks:hover {
+
+    background: #334155;
+
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+body.dark .stats {
+
+    background: transparent;
+
+}
+
+
+body.dark .card {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border: 1px solid #25344A;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.18);
+
+}
+
+
+body.dark .card:hover {
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.28);
+
+}
+
+
+body.dark .card h2 {
+
+    color: #6366F1;
+
+}
+
+
+body.dark .card p {
+
+    color: #94A3B8;
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+body.dark .progress-section {
+
+    background: transparent;
+
+}
+
+
+body.dark .progress-bar {
+
+    background: #334155;
+
+}
+
+
+body.dark .progress {
+
+    background: #6366F1;
+
+    color: #FFFFFF;
+
+}
+
+
+/* =========================================================
+   TASK LIST
+========================================================= */
+
+body.dark #taskList {
+
+    background: transparent;
+
+}
+
+
+/* =========================================================
+   TASK CARD
+========================================================= */
+
+body.dark #taskList li {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border-color: #475569;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.18);
+
+}
+
+
+body.dark #taskList li:hover {
+
+    background: #243247;
+
+}
+
+
+/* =========================================================
+   TASK TITLE
+========================================================= */
+
+body.dark .task-title {
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark .task-title h3 {
+
+    color: #F8FAFC;
+
+}
+
+
+/* =========================================================
+   COMPLETED TASK
+========================================================= */
+
+body.dark #taskList li.completed {
+
+    background: #172033;
+
+}
+
+
+body.dark #taskList li.completed .task-title h3 {
+
+    color: #94A3B8;
+
+}
+
+
+/* =========================================================
+   DUE DATE
+========================================================= */
+
+body.dark .due-date {
+
+    color: #CBD5E1;
+
+}
+
+
+/* =========================================================
+   OVERDUE TASK
+========================================================= */
+
+body.dark #taskList li.overdue {
+
+    border-color: #EF4444;
+
+}
+
+
+/* =========================================================
+   PINNED TASK
+========================================================= */
+
+body.dark #taskList li.pinned {
+
+    border-left-color: #10B981;
+
+    background: #1E293B;
+
+}
+
+
+/* =========================================================
+   TASK BUTTONS
+========================================================= */
+
+body.dark .task-buttons button {
+
+    color: #FFFFFF;
+
+}
+
+
+/* Edit */
+
+body.dark .edit-btn {
+
+    color: #FFFFFF;
+
+}
+
+
+/* Delete */
+
+body.dark .delete-btn {
+
+    background: #EF4444;
+
+    color: #FFFFFF;
+
+}
+
+
+body.dark .delete-btn:hover {
+
+    background: #DC2626;
+
+}
+
+
+/* Pin */
+
+body.dark .pin-btn {
+
+    background: #10B981;
+
+    color: #FFFFFF;
+
+}
+
+
+body.dark .pin-btn:hover {
+
+    background: #059669;
+
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+body.dark .empty {
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark .empty h2 {
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark .empty p {
+
+    color: #94A3B8;
+
+}
+
+
+/* =========================================================
+   EDIT MODAL
+========================================================= */
+
+body.dark .modal {
+
+    background: rgba(2, 6, 23, 0.75);
+
+}
+
+
+body.dark .modal-content {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border: 1px solid #475569;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+
+}
+
+
+body.dark .modal-content h2 {
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark .modal-content input,
+body.dark .modal-content select {
+
+    background: #0F172A;
+
+    color: #F8FAFC;
+
+    border-color: #475569;
+
+}
+
+
+body.dark .modal-content input:focus,
+body.dark .modal-content select:focus {
+
+    border-color: #6366F1;
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.15);
+
+}
+
+
+/* =========================================================
+   DELETE MODAL
+========================================================= */
+
+body.dark .delete-modal {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border: 1px solid #475569;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.50);
+
+}
+
+
+body.dark .delete-modal h2 {
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark .delete-modal p {
+
+    color: #CBD5E1;
+
+}
+
+
+/* Cancel */
+
+body.dark #cancelDelete {
+
+    background: #334155;
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark #cancelDelete:hover {
+
+    background: #475569;
+
+}
+
+
+/* Confirm */
+
+body.dark #confirmDelete {
+
+    background: #EF4444;
+
+    color: #FFFFFF;
+
+}
+
+
+body.dark #confirmDelete:hover {
+
+    background: #DC2626;
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+body.dark .toast {
+
+    background: #1E293B;
+
+    color: #F8FAFC;
+
+    border-color: #475569;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35);
+
+}
+
+
+/* =========================================================
+   ICONS
+========================================================= */
+
+body.dark .btn-icon {
+
+    filter: none;
+
+}
+
+
+body.dark .stats-icon {
+
+    filter: none;
+
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+body.dark ::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+
+body.dark ::-webkit-scrollbar-track {
+
+    background: #0F172A;
+
+}
+
+
+body.dark ::-webkit-scrollbar-thumb {
+
+    background: #475569;
+
+    border-radius: 10px;
+
+}
+
+
+body.dark ::-webkit-scrollbar-thumb:hover {
+
+    background: #64748B;
+
+}
+
+/* =========================================================
+   PHASE 4 INSIGHTS + SHORTCUTS
+========================================================= */
+
+body.dark .insight-card,
+body.dark .category-insights,
+body.dark .shortcuts-modal {
+    background: #1E293B;
+    color: #F8FAFC;
+    border-color: #475569;
+}
+
+body.dark .insight-label,
+body.dark .insight-note,
+body.dark .category-insight-heading span {
+    color: #CBD5E1;
+}
+
+body.dark .category-bar-track {
+    background: #334155;
+}
+
+body.dark #shortcutsBtn {
+    background: #334155;
+    color: #FFFFFF;
+    border-color: #475569;
+}
+
+body.dark #shortcutsBtn:hover {
+    background: #475569;
+}
+
+/* =========================================================
+   FINAL THEME ICON + KEYBOARD SHORTCUT VISIBILITY FIX
+========================================================= */
+
+/* Edit button: readable in dark mode. */
+body.dark .edit-btn {
+    background: #4F46E5;
+    color: #FFFFFF;
+    border: 1px solid #6366F1;
+}
+
+body.dark .edit-btn:hover {
+    background: #4338CA;
+    border-color: #4338CA;
+}
+
+body.dark .edit-btn .btn-icon {
+    filter: brightness(0) invert(1);
+}
+
+body.dark .delete-btn .btn-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* Keyboard shortcut dialog. */
+body.dark .shortcut-list > div {
+    color: #F8FAFC;
+    border-bottom-color: #475569;
+}
+
+body.dark .shortcut-list > div span {
+    color: #CBD5E1;
+}
+
+body.dark .shortcut-list > div span:first-child {
+    color: #F8FAFC;
+}
+
+body.dark kbd {
+    color: #F8FAFC;
+    background: #0F172A;
+    border-color: #64748B;
+    box-shadow: inset 0 -1px 0 #334155;
+}
+
+body.dark #closeShortcutsButton {
+    background: #6366F1;
+    color: #FFFFFF;
+    border-color: #6366F1;
+}
+
+body.dark #closeShortcutsButton:hover {
+    background: #4F46E5;
+    border-color: #4F46E5;
+}

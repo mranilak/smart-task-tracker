@@ -1,0 +1,926 @@
+/* ===========================
+   Edit Modal
+=========================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+    padding:20px;
+
+}
+
+.modal.show{
+
+    display:flex;
+
+}
+
+/* ===========================
+   Modal Box
+=========================== */
+
+.modal-content{
+
+    width:100%;
+
+    max-width:450px;
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+
+    animation:modalPop .3s ease;
+
+}
+
+/* ===========================
+   Modal Heading
+=========================== */
+
+.modal-content h2{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+    color:#4F46E5;
+
+    font-size:28px;
+
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+.modal-content input,
+
+.modal-content select{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:16px;
+
+    border:2px solid #ddd;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:15px;
+
+    background:#fff;
+
+    transition:.3s;
+
+}
+
+.modal-content input:focus,
+
+.modal-content select:focus{
+
+    border-color:#4F46E5;
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.modal-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:10px;
+
+}
+
+.modal-buttons button{
+
+    flex:1;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+/* Cancel */
+
+#cancelEdit{
+
+    background:#9CA3AF;
+
+    color:white;
+
+}
+
+#cancelEdit:hover{
+
+    background:#6B7280;
+
+}
+
+/* Save */
+
+#saveEdit{
+
+    background:#4F46E5;
+
+    color:white;
+
+}
+
+#saveEdit:hover{
+
+    background:#3730A3;
+
+}
+
+/* ===========================
+   Dark Mode
+=========================== */
+
+body.dark .modal-content{
+
+    background:#2d3748;
+
+    color:white;
+
+}
+
+body.dark .modal-content input,
+
+body.dark .modal-content select{
+
+    background:#1f2937;
+
+    color:white;
+
+    border-color:#4b5563;
+
+}
+
+body.dark .modal-content input::placeholder{
+
+    color:#cbd5e1;
+
+}
+/* ===========================
+   Delete Confirmation Modal
+=========================== */
+
+.delete-modal {
+
+    text-align: center;
+
+    max-width: 420px;
+
+}
+
+/* Delete Icon */
+
+.delete-modal-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    margin: 0 auto 15px;
+
+}
+
+/* Delete Title */
+
+.delete-modal h2 {
+
+    margin-bottom: 10px;
+
+}
+
+/* Delete Message */
+
+.delete-modal p {
+
+    margin-bottom: 25px;
+
+    line-height: 1.6;
+
+}
+
+/* Delete Buttons */
+
+.delete-modal .modal-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+}
+
+/* Cancel */
+
+#cancelDelete {
+
+    background: #E5E7EB;
+
+    color: #1F2937;
+
+}
+
+#cancelDelete:hover {
+
+    background: #D1D5DB;
+
+}
+
+/* Confirm Delete */
+
+#confirmDelete {
+
+    background: #EF4444;
+
+    color: #FFFFFF;
+
+}
+
+#confirmDelete:hover {
+
+    background: #DC2626;
+
+}
+
+/* ===========================
+   Dark Mode
+=========================== */
+
+body.dark .delete-modal {
+
+    background: #1F2937;
+
+    color: #F9FAFB;
+
+}
+
+body.dark #cancelDelete {
+
+    background: #374151;
+
+    color: #F9FAFB;
+
+}
+
+body.dark #cancelDelete:hover {
+
+    background: #4B5563;
+
+}
+
+body.dark #confirmDelete {
+
+    background: #EF4444;
+
+    color: #FFFFFF;
+
+}
+
+body.dark #confirmDelete:hover {
+
+    background: #DC2626;
+
+}
+/* =========================================================
+   IMPORT TASKS MODAL
+========================================================= */
+
+.import-modal {
+
+    width: 100%;
+
+    max-width: 430px;
+
+    text-align: center;
+
+}
+
+
+/* =========================================================
+   IMPORT ICON
+========================================================= */
+
+.import-modal-icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    background: #EEF2FF;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.import-modal-icon img {
+
+    width: 32px;
+
+    height: 32px;
+
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.import-modal h2 {
+
+    margin: 0 0 10px;
+
+    color: #111827;
+
+    font-size: 22px;
+
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.import-modal p {
+
+    margin: 0 auto 25px;
+
+    max-width: 340px;
+
+    color: #64748B;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.import-modal .modal-buttons {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+
+/* =========================================================
+   BOTH BUTTONS
+========================================================= */
+
+.import-modal .modal-buttons button {
+
+    flex: 1;
+
+    min-height: 45px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+/* =========================================================
+   ADD TASKS
+========================================================= */
+
+#confirmImport {
+
+    background: #4F46E5;
+
+    color: #FFFFFF;
+
+}
+
+
+#confirmImport:hover {
+
+    background: #4338CA;
+
+    transform: translateY(-1px);
+
+}
+
+
+#confirmImport img {
+
+    width: 18px;
+
+    height: 18px;
+
+}
+
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+#cancelImport {
+
+    background: #E5E7EB;
+
+    color: #374151;
+
+}
+
+
+#cancelImport:hover {
+
+    background: #D1D5DB;
+
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark .import-modal {
+
+    background: #1E293B;
+
+    border-color: #475569;
+
+}
+
+
+body.dark .import-modal h2 {
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark .import-modal p {
+
+    color: #94A3B8;
+
+}
+
+
+body.dark .import-modal-icon {
+
+    background: rgba(99, 102, 241, 0.15);
+
+}
+
+
+body.dark #confirmImport {
+
+    background: #6366F1;
+
+}
+
+
+body.dark #confirmImport:hover {
+
+    background: #4F46E5;
+
+}
+
+
+body.dark #cancelImport {
+
+    background: #334155;
+
+    color: #F8FAFC;
+
+}
+
+
+body.dark #cancelImport:hover {
+
+    background: #475569;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .import-modal {
+
+        padding: 25px 20px;
+
+    }
+
+    .import-modal .modal-buttons {
+
+        flex-direction: column;
+
+    }
+
+}
+
+/* =========================================================
+   REMINDER MODAL
+========================================================= */
+
+.reminder-modal {
+
+    position: relative;
+
+    max-width: 500px;
+
+    text-align: center;
+
+}
+
+/* =========================================================
+   Close Button
+========================================================= */
+
+.modal-close {
+
+    position: absolute;
+
+    top: 14px;
+
+    right: 16px;
+
+    width: 36px;
+
+    height: 36px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #F1F5F9;
+
+    color: #475569;
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.modal-close:hover {
+
+    background: #E2E8F0;
+
+    transform: rotate(90deg);
+
+}
+
+/* =========================================================
+   Reminder Icon
+========================================================= */
+
+.reminder-modal-icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    background: #EEF2FF;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.reminder-modal-icon img {
+
+    width: 32px;
+
+    height: 32px;
+
+}
+
+/* =========================================================
+   Reminder Status
+========================================================= */
+
+.reminder-status {
+
+    margin: -10px auto 18px;
+
+    max-width: 400px;
+
+    color: #64748B;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+}
+
+/* =========================================================
+   Reminder List
+========================================================= */
+
+.reminder-list {
+
+    max-height: 260px;
+
+    overflow-y: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    padding-right: 3px;
+
+}
+
+.reminder-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    border: 1px solid #E5E7EB;
+
+    border-radius: 12px;
+
+    background: #F8FAFC;
+
+    text-align: left;
+
+}
+
+.reminder-item-icon {
+
+    width: 24px;
+
+    height: 24px;
+
+    flex-shrink: 0;
+
+}
+
+.reminder-item-content {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+.reminder-item-content strong {
+
+    color: #1F2937;
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.reminder-item-content span {
+
+    color: #64748B;
+
+    font-size: 12px;
+
+}
+
+.reminder-empty {
+
+    padding: 20px 10px;
+
+    color: #64748B;
+
+    font-size: 14px;
+
+}
+
+/* =========================================================
+   Reminder Buttons
+========================================================= */
+
+.reminder-buttons {
+
+    margin-top: 0;
+
+}
+
+#enableReminder {
+
+    background: #4F46E5;
+
+    color: #FFFFFF;
+
+}
+
+#enableReminder:hover:not(:disabled) {
+
+    background: #4338CA;
+
+}
+
+#enableReminder:disabled {
+
+    opacity: .65;
+
+    cursor: default;
+
+}
+
+/* =========================================================
+   Dark Mode
+========================================================= */
+
+body.dark .modal-close {
+
+    background: #334155;
+
+    color: #F8FAFC;
+
+}
+
+body.dark .modal-close:hover {
+
+    background: #475569;
+
+}
+
+body.dark .reminder-modal-icon {
+
+    background: rgba(99, 102, 241, .15);
+
+}
+
+body.dark .reminder-status,
+
+body.dark .reminder-empty {
+
+    color: #94A3B8;
+
+}
+
+body.dark .reminder-item {
+
+    background: #1F2937;
+
+    border-color: #475569;
+
+}
+
+body.dark .reminder-item-content strong {
+
+    color: #F8FAFC;
+
+}
+
+body.dark .reminder-item-content span {
+
+    color: #94A3B8;
+
+}
+
+body.dark #enableReminder {
+
+    background: #6366F1;
+
+}
+
+body.dark #enableReminder:hover:not(:disabled) {
+
+    background: #4F46E5;
+
+}
+
+/* =========================================================
+   Mobile
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .reminder-modal {
+
+        padding: 25px 18px;
+
+    }
+
+    .reminder-buttons {
+
+        flex-direction: column;
+
+    }
+
+}
+
+/* =========================================================
+   PHASE 3 - MODAL UX
+========================================================= */
+.modal-close{
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:34px;
+    height:34px;
+    border:0;
+    border-radius:50%;
+    background:#f1f5f9;
+    color:#475569;
+    font-size:22px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.modal-close:hover{background:#e2e8f0;color:#0f172a;}
+.modal-content{position:relative;}
+body.dark .modal-close{background:#334155;color:#e2e8f0;}
+body.dark .modal-close:hover{background:#475569;color:#fff;}

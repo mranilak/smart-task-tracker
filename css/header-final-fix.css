@@ -1,0 +1,84 @@
+/* ==========================================
+   HEADER / BRAND TAGLINE FINAL RESPONSIVE FIX
+   ========================================== */
+
+.brand-text {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: visible;
+}
+
+.logo {
+    min-width: 0;
+    overflow: visible !important;
+}
+
+.header-actions {
+    flex: 0 0 auto;
+}
+
+/* Keep the complete tagline visible on smaller screens. */
+.logo p {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    max-width: none !important;
+}
+
+/* Tablet / small desktop */
+@media (max-width: 700px) {
+    .logo {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+    }
+
+    .brand-text {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .logo p {
+        display: block !important;
+        width: 100%;
+        max-width: 150px !important;
+        font-size: 8.5px !important;
+        line-height: 1.15 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    .logo {
+        gap: 7px !important;
+    }
+
+    .brand-text {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .logo h1 {
+        font-size: .92rem !important;
+        line-height: 1.1 !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+
+    .logo p {
+        max-width: 145px !important;
+        font-size: 8px !important;
+        line-height: 1.15 !important;
+    }
+}
+
+/* Very small phones: wrap the sentence rather than cutting its beginning/end. */
+@media (max-width: 380px) {
+    .logo p {
+        max-width: 125px !important;
+        font-size: 7.5px !important;
+    }
+}

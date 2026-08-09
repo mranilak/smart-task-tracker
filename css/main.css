@@ -1,0 +1,85 @@
+/* ===========================
+   Google Font
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===========================
+   Reset
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===========================
+   Body
+=========================== */
+
+body{
+
+    background:linear-gradient(135deg,#667eea,#764ba2);
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px 20px;
+
+    transition:.3s;
+
+}
+/* =========================================================
+   Phase 4 Accessibility Utilities
+========================================================= */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 26px;
+    padding: 2px 7px;
+    border: 1px solid var(--border-color, #d1d5db);
+    border-bottom-width: 2px;
+    border-radius: 7px;
+    background: var(--card-bg, #ffffff);
+    font: 600 0.8rem/1 system-ui, sans-serif;
+}
+
+/* =========================================================
+   FINAL LIGHT THEME SHORTCUT + ICON VISIBILITY
+========================================================= */
+
+kbd {
+    color: #374151;
+    background: #FFFFFF;
+}
+
+.edit-btn .btn-icon {
+    filter: none;
+}

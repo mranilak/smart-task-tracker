@@ -1,0 +1,21 @@
+/* Stable Sort Tasks control */
+.sort-section {
+    position: relative;
+}
+
+#sortTasks {
+    position: relative;
+    z-index: 2;
+    transform: none !important;
+    transition: background-color .15s ease,
+                border-color .15s ease,
+                box-shadow .15s ease;
+}
+
+#sortTasks:focus,
+#sortTasks:active {
+    transform: none !important;
+}
+
+/* Mobile sort control remains full width and in normal flow. */
+@media(max-width:700px){#sortTasks{width:100%;}}

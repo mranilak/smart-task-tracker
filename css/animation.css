@@ -1,0 +1,21 @@
+/* =========================================================
+   PHASE 3 - ANIMATIONS
+========================================================= */
+
+*{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastSlide{from{opacity:0;transform:translateY(24px)}}
+
+#taskList li{animation:fadeUp .35s ease both;}
+#taskList li:nth-child(2){animation-delay:.02s}.taskList li:nth-child(3){animation-delay:.04s}
+.modal-content{animation:modalPop .25s ease;}
+.toast.show{animation:toastSlide .3s ease;}
+button{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;}
+button:active{transform:scale(.97);}
+.progress{transition:width .6s ease;box-shadow:0 0 12px rgba(99,102,241,.28);}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;}
+}

@@ -1,0 +1,216 @@
+/* ==========================================
+   IN-APP NOTIFICATION CENTER
+   ========================================== */
+
+.notification-center {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    z-index: 1101;
+}
+
+.notification-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #f59e0b;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+}
+
+.notification-button:hover {
+    background: #d97706;
+    transform: translateY(-1px);
+}
+
+.notification-header-icon {
+    width: 19px;
+    height: 19px;
+    display: block;
+    filter: brightness(0) invert(1);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+    background: #dc2626;
+    color: #fff;
+    font-weight: 700;
+    pointer-events: none;
+    border: 2px solid #fff;
+}
+
+.notification-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1200;
+    width: min(360px, calc(100vw - 32px));
+    max-width: 360px;
+    max-height: 430px;
+    overflow: hidden;
+    border: 1px solid rgba(127, 127, 127, 0.25);
+    border-radius: 14px;
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #222);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+}
+
+.notification-panel[hidden] {
+    display: none !important;
+}
+
+.notification-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 54px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+}
+
+.notification-panel-header strong {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.notification-panel-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-panel-header button {
+    flex: 0 0 auto;
+    border: 0;
+    padding: 5px 2px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    opacity: .75;
+}
+
+.notification-panel-header button:hover {
+    opacity: 1;
+}
+
+.notification-list {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.13);
+}
+
+.notification-item:last-child {
+    border-bottom: 0;
+}
+
+.notification-item-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.notification-item-text {
+    font-size: 13px;
+    line-height: 1.45;
+    opacity: .8;
+}
+
+.notification-item-time {
+    margin-top: 6px;
+    font-size: 11px;
+    opacity: .55;
+}
+
+.notification-empty {
+    padding: 28px 16px;
+    text-align: center;
+    opacity: .6;
+}
+
+.header-top {
+    overflow: visible !important;
+}
+
+.header-actions {
+    position: relative;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@media (max-width: 700px) {
+    .header-top {
+        overflow: visible !important;
+    }
+
+    .header-actions {
+        gap: 5px !important;
+    }
+
+    .notification-button {
+        width: 39px;
+        min-width: 39px;
+        height: 39px;
+        min-height: 39px;
+    }
+
+    .notification-panel {
+        top: calc(100% + 8px);
+        right: 0;
+        width: min(340px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+    }
+}
+
+@media (max-width: 420px) {
+    .notification-button {
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        min-height: 36px;
+    }
+
+    .notification-panel {
+        width: min(320px, calc(100vw - 20px));
+        max-width: calc(100vw - 20px);
+    }
+
+    .notification-panel-actions {
+        gap: 7px;
+    }
+}
+
+@media (max-width: 360px) {
+    .notification-button {
+        width: 34px;
+        min-width: 34px;
+        height: 34px;
+        min-height: 34px;
+    }
+}
